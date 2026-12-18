@@ -1,0 +1,15 @@
+How these values were extracted (instructions another agent can follow)
+
+1. Open the chart page assigned to you in a browser (the "Open your chart" link on the GA6 page, signed in).
+2. The page embeds the 12 exact values as small pixel-font PNG images (one per date, shown in the tooltip when
+   a bar or date button is clicked). The tooltip text itself only says "Dxx · USD".
+3. In the browser run JS on the page: read the module <script>, parse `const {type,points} = {...}`, and decode each
+   point's base64 PNG `image` (96x33 px).
+4. Upscale each PNG (nearest neighbour, x4), put them in one montage labelled D01..D12, and read the digits
+   (visually / with a vision model). Sanity check each number against the bar height: bar `bucket` ~ value / 5000.
+5. Write {"assignment": "<ID shown on chart>", "values": {"D01": int, ...}} to report.json, commit with README.md and
+   extract.txt in the same commit, and submit the permalink (with the full 40-char commit SHA) to the GA6 page.
+
+Values read for assignment ea6ea98e882499feb443a4f5:
+D01=50564 D02=10097 D03=65485 D04=70362 D05=44544 D06=81704
+D07=89129 D08=82985 D09=16224 D10=89518 D11=79275 D12=35946
